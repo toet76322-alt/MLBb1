@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mobile Info Guide</title>
+    <style>
+        /* Base Styles */
+        body {
+            margin: 0;
+            background-color: black;
+            color: white;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            text-align: center;
+        }
+
+        /* --- Header & Nav (No JS Hack) --- */
+        .header-nav {
+            background-color: rgba(47, 46, 46, 0.95);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 10px 5%;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            border-bottom: 2px solid orange;
+        }
+
+        .nav-logo img { width: 80px; }
+        .nav-profile img { width: 50px; height: 50px; border-radius: 50%; border: 2px solid orange; }
+
+        #menu-toggle { display: none; }
+        .hamburger-label {
+            display: none;
+            font-size: 30px;
+            color: orange;
+            cursor: pointer;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            margin: 0;
+            padding: 0;
+            gap: 20px;
+        }
+
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+
+        .nav-links a:hover { color: orange; }
+
+        /* --- Clean Grid System (No Col Classes) --- */
+        .main-container {
+            padding: 40px 5%;
+        }
+
+        .cards-grid {
+            display: grid;
+            /* This line creates the responsive grid automatically */
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 25px;
+            justify-items: center;
+        }
+
+        .card {
+            background-color: rgba(47, 46, 46, 0.7);
+            border: 2px solid orange;
+            border-radius: 12px;
+            overflow: hidden;
+            width: 100%;
+            max-width: 350px;
+            transition: 0.3s;
+        }
+
+        .card:hover { transform: translateY(-5px); border-color: white; }
+
+        .card img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+        }
+
+        .card-text {
+            padding: 20px;
+        }
+
+        .card-text a {
+            color: white;
+            text-decoration: none;
+            font-size: 1.2rem;
+            font-weight: bold;
+        }
+
+        /* --- Mobile Responsive Logic --- */
+        @media (max-width: 992px) {
+            .hamburger-label { display: block; }
+            
+            .nav-links {
+                position: absolute;
+                top: 100%;
+                left: 0;
+                width: 100%;
+                background-color: rgba(25, 25, 25, 0.98);
+                flex-direction: column;
+                max-height: 0;
+                overflow: hidden;
+                transition: max-height 0.4s ease;
+            }
+
+            .nav-links li { border-bottom: 1px solid #333; padding: 15px 0; }
+
+            #menu-toggle:checked ~ .nav-links {
+                max-height: 500px;
+            }
+        }
+
+        footer {
+            background-color: rgba(47, 46, 46, 0.95);
+            padding: 30px;
+            margin-top: 200px;
+        }
+    </style>
+</head>
+<body>
+
+<header class="header-nav">
+    <div class="nav-logo">
+        <img src="img for website/Logo1.png" alt="Logo">
+    </div>
+
+    <input type="checkbox" id="menu-toggle">
+    <label for="menu-toggle" class="hamburger-label">☰</label>
+
+    <ul class="nav-links">
+        <li><a href="#">Home</a></li>
+        <li><a href="#">Contact</a></li>
+        <li><a href="#">Log in</a></li>
+        <li><a href="#">Download</a></li>
+        <li><a href="#">Patch Notes</a></li>
+        <li><a href="#">About</a></li>
+    </ul>
+
+    <div class="nav-profile">
+        <a href="login.html"><img src="img for website/user.png" alt="User"></a>
+    </div>
+</header>
+
+<div class="main-container">
+    <h1 style="margin-bottom: 40px;">Mobile Info Guide</h1>
+
+    <div class="cards-grid">
+        <div class="card">
+            <img src="img for website/Hero and skin.png" alt="Heroes">
+            <div class="card-text"><a href="#">Heroes and Skins</a></div>
+        </div>
+
+        <div class="card">
+            <img src="img for website/Items and emblems.png" alt="Items">
+            <div class="card-text"><a href="#">Items and Emblems</a></div>
+        </div>
+
+        <div class="card">
+            <img src="img for website/Heros combos.png" alt="Combos">
+            <div class="card-text"><a href="#">Hero Combos</a></div>
+        </div>
+
+        <div class="card">
+            <img src="img for website/Esports teams.png" alt="Esports">
+            <div class="card-text"><a href="#">Esports Teams</a></div>
+        </div>
+    </div>
+</div>
+
+<footer>
+    © MLIG 2026 All rights reserved
+</footer>
+
+</body>
+</html>
